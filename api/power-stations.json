@@ -1,0 +1,6 @@
+[
+  { "id": "1", "name": "Solar One", "region": "Nord", "capacityMW": 100 },
+  { "id": "2", "name": "Wind Alpha", "region": "Nord", "capacityMW": 150 },
+  { "id": "3", "name": "Hydro Beta", "region": "Sud", "capacityMW": 200 },
+  { "id": "4", "name": "Nuclear X", "region": "Sud", "capacityMW": 500 }
+]

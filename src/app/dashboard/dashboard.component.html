@@ -1,0 +1,23 @@
+<h2>Dashboard Énergétique</h2>
+<div class="cards">
+  @for (station of stationVMs(); track station.id) {
+    <station-card [station]="station" />
+  }
+</div>
+
+<h3>Résumé par région</h3>
+
+@for (region of regionSummary(); track region.region) {
+  <div>
+    {{ region.region }} - {{ region.totalConsumption | number:'1.0-0' }} / {{ region.totalCapacity }} MW
+    ({{ region.loadPercent | number:'1.0-0' }}%)
+  </div>
+}
+
+<h3>Centrales en surcharge (>95%)</h3>
+
+<ul>
+  @for (s of overloadedStations(); track s.id) {
+    <li>{{ s.name }}</li>
+  }
+</ul>

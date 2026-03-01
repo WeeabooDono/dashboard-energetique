@@ -1,59 +1,76 @@
-# DashboardEnergetique
+# ⚡ Exercice Technique --- Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+## Smart Energy Dashboard
 
-## Development server
+------------------------------------------------------------------------
 
-To start a local development server, run:
+## 🎯 Objectif
 
-```bash
-ng serve
-```
+Développer un **dashboard énergétique temps réel** permettant de :
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1.  Afficher l'état courant de chaque centrale électrique
+2.  Afficher un résumé agrégé par région
+3.  Détecter les centrales en surcharge
 
-## Code scaffolding
+L'exercice est réalisé en **Angular 21**. 
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-```bash
-ng generate component component-name
-```
+------------------------------------------------------------------------
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🧩 Contexte
 
-```bash
-ng generate --help
-```
+Des centrales électriques envoient une mesure de consommation toutes les
+secondes.
 
-## Building
+Chaque centrale possède :
 
-To build the project run:
+-   Un identifiant
+-   Un nom
+-   Une région
+-   Une capacité maximale (MW)
 
-```bash
-ng build
-```
+Chaque mesure contient :
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+-   L'identifiant de la centrale
+-   Un timestamp
+-   Une consommation instantanée (MW)
 
-## Running unit tests
+------------------------------------------------------------------------
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 📋 Travail demandé
 
-```bash
-ng test
-```
+### 1️⃣ Tableau des centrales
 
-## Running end-to-end tests
+Afficher des cards par centrales contenant :
 
-For end-to-end (e2e) testing, run:
+-   Nom
+-   Consommation actuelle (dernière mesure reçue)
+-   Capacité maximale
+-   Pourcentage de charge
+-   Indicateur visuel :
 
-```bash
-ng e2e
-```
+| Charge | Statut |
+|--------|--------|
+| < 70%  | 🟢 |
+| 70–90% | 🟡 |
+| > 90%  | 🔴 |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+------------------------------------------------------------------------
 
-## Additional Resources
+### 2️⃣ Résumé par région
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Afficher pour chaque région :
+
+-   Consommation totale actuelle
+-   Capacité totale
+-   Pourcentage global de charge
+------------------------------------------------------------------------
+
+### 3️⃣ Centrales en surcharge
+
+Une partie doit contenir les centrales dont la charge dépasse **95 %**.
+
+## 🏁 Résultat attendu
+
+Un dashboard fonctionnel, réactif et correctement structuré, prêt pour
+un contexte production.
